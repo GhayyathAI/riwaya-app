@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رواية — مكتبتك العربية الحديثة</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171b26;
+      --surface-2: #1f2535;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --reader-bg: #11131a;
+      --reader-text: #e8e6e3;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-2: #efeae1;
+      --text: #1c1917;
+      --muted: #6b645c;
+      --accent: #9a6b2f;
+      --accent-soft: rgba(154, 107, 47, 0.12);
+      --border: rgba(0, 0, 0, 0.08);
+      --reader-bg: #fffdf9;
+      --reader-text: #221f1c;
+      --shadow: 0 10px 26px rgba(28, 25, 23, 0.08);
+    }
+    [data-theme="sepia"] {
+      --bg: #f1e7d5;
+      --surface: #f8f1e3;
+      --surface-2: #e7dac2;
+      --text: #3b2f21;
+      --muted: #786650;
+      --accent: #8b5a2b;
+      --accent-soft: rgba(139, 90, 43, 0.12);
+      --border: rgba(59, 47, 33, 0.12);
+      --reader-bg: #f5ebd8;
+      --reader-text: #33271a;
+      --shadow: 0 10px 24px rgba(59, 47, 33, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      line-height: 1.65;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #d4a359, #9a6b2f);
+      display: grid; place-items: center; color: #111;
+      box-shadow: 0 6px 16px rgba(212, 163, 89, 0.28);
+    }
+    .brand h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { font-size: 0.72rem; color: var(--muted); }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: grid; place-items: center; cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.95); }
+    .actions { display: flex; gap: 8px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+    .hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .hero h2 { font-size: 1.22rem; margin-bottom: 4px; }
+    .hero p { font-size: 0.88rem; color: var(--muted); max-width: 520px; }
+    .stats-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .search-box {
+      position: relative; margin-bottom: 12px;
+    }
+    .search-box input {
+      width: 100%; padding: 13px 44px 13px 16px;
+      border-radius: 16px; border: 1px solid var(--border);
+      background: var(--surface); outline: none; font-size: 0.95rem;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+    .search-box svg {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); pointer-events: none;
+    }
+    .chips {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap; padding: 8px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent); color: #141210; border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex; flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .cover-wrap { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--surface-2); }
+    .cover-wrap svg { width: 100%; height: 100%; display: block; }
+    .badge {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(15, 17, 23, 0.78); color: #f5d08a;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .fav-btn {
+      position: absolute; top: 8px; left: 8px;
+      width: 30px; height: 30px; border-radius: 50%; border: none;
+      background: rgba(15, 17, 23, 0.72); color: #fff;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .fav-btn.active { color: #f43f5e; }
+    .card-body { padding: 11px 12px 13px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+    .card-title { font-size: 0.94rem; font-weight: 700; line-height: 1.35; }
+    .card-author { font-size: 0.76rem; color: var(--muted); }
+    .progress-bar {
+      height: 4px; border-radius: 99px; background: var(--surface-2); margin-top: auto; overflow: hidden;
+    }
+    .progress-bar > span { display: block; height: 100%; background: var(--accent); }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25;
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+    }
+    .nav-item {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: none; border: none; color: var(--muted);
+      font-size: 0.7rem; font-weight: 600; cursor: pointer; padding: 4px 12px;
+    }
+    .nav-item.active { color: var(--accent); }
+    .modal {
+      position: fixed; inset: 0; z-index: 50; display: none;
+      background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 20px; box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); color: #141210; border-color: var(--accent); }
+    .btn-wa { background: #16a34a; color: #fff; border-color: #16a34a; }
+    .reader {
+      position: fixed; inset: 0; z-index: 60; display: none; flex-direction: column;
+      background: var(--reader-bg); color: var(--reader-text);
+    }
+    .reader.open { display: flex; }
+    .reader-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--reader-bg) 92%, transparent);
+    }
+    .reader-content {
+      flex: 1; overflow-y: auto; padding: 24px 20px 60px;
+      max-width: 720px; width: 100%; margin: 0 auto;
+      font-size: var(--reader-size, 19px); line-height: 2;
+      white-space: pre-wrap;
+    }
+    .reader-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px; border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .field input, .field select, .field textarea {
+      padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); outline: none; font-size: 0.92rem;
+    }
+    .empty {
+      text-align: center; padding: 48px 16px; color: var(--muted);
+      border: 1px dashed var(--border); border-radius: 20px;
+    }
+    .notice {
+      font-size: 0.8rem; color: var(--muted);
+      background: var(--surface-2); border-radius: 14px; padding: 11px 13px;
+      margin-bottom: 14px; border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+      </div>
+      <div>
+        <h1>رواية</h1>
+        <p>مكتبتك العربية دون إنترنت</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="icon-btn" id="themeBtn" title="تغيير المظهر" aria-label="تغيير المظهر">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="devBtn" title="المطور" aria-label="المطور">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c1.8-4 14.2-4 16 0"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h2>اقرأ بهدوء، واحتفظ بمكتبتك في جيبك</h2>
+        <p>تصفّح الروايات بأغلفة مميزة، احفظ تقدمك تلقائيًا، واستورد رواياتك الخاصة بصيغة TXT أو JSON للقراءة دون إنترنت.</p>
+      </div>
+      <div class="stats-row">
+        <span class="stat-pill" id="countPill">0 رواية</span>
+        <span class="stat-pill" id="favPill">0 مفضلة</span>
+      </div>
+    </section>
+
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input type="search" id="searchInput" placeholder="ابحث عن عنوان الرواية أو المؤلف أو التصنيف..." />
+    </div>
+
+    <div class="chips" id="chipsRow"></div>
+
+    <div id="viewNotice" class="notice" style="display:none;"></div>
+    <section class="grid" id="booksGrid"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="all">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+      <span>المكتبة</span>
+    </button>
+    <button class="nav-item" data-tab="favs">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      <span>المفضلة</span>
+    </button>
+    <button class="nav-item" id="addNavBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v8M8 12h8"></path></svg>
+      <span>إضافة رواية</span>
+    </button>
+    <button class="nav-item" id="devNavBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"></path></svg>
+      <span>المطور</span>
+    </button>
+  </nav>
+
+  <!-- Reader -->
+  <div class="reader" id="readerModal">
+    <div class="reader-head">
+      <button class="icon-btn" id="closeReaderBtn" aria-label="إغلاق">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"></path></svg>
+      </button>
+      <div style="text-align:center;flex:1;min-width:0;">
+        <div id="readerTitle" style="font-weight:800;font-size:0.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+        <div id="readerAuthor" style="font-size:0.74rem;color:var(--muted);"></div>
+      </div>
+      <button class="icon-btn" id="readerFavBtn" aria-label="مفضلة">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg>
+      </button>
+    </div>
+    <article class="reader-content" id="readerBody"></article>
+    <div class="reader-foot">
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="fontMinusBtn">A-</button>
+        <button class="btn" id="fontPlusBtn">A+</button>
+      </div>
+      <span id="readerProgress" style="font-size:0.8rem;color:var(--muted);font-weight:700;">0%</span>
+      <button class="btn" id="readerThemeBtn">المظهر</button>
+    </div>
+  </div>
+
+  <!-- Add / Import Modal -->
+  <div class="modal" id="addModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>إضافة أو استيراد رواية</h3>
+        <button class="icon-btn" data-close="addModal">×</button>
+      </div>
+      <div class="notice">
+        يمكنك إضافة رواية يدويًا أو استيراد ملف نصي (<code>.txt</code>) ليُحفظ محليًا على جهازك دون الحاجة لإنترنت.
+      </div>
+      <div class="field">
+        <label>عنوان الرواية</label>
+        <input id="newTitle" placeholder="مثال: رحلة في قلب الليل" />
+      </div>
+      <div class="field">
+        <label>اسم المؤلف</label>
+        <input id="newAuthor" placeholder="اسم الكاتب" />
+      </div>
+      <div class="field">
+        <label>التصنيف</label>
+        <select id="newCat">
+          <option>خيال</option>
+          <option>دراما</option>
+          <option>غموض</option>
+          <option>كلاسيك</option>
+          <option>تاريخ</option>
+          <option>مغامرة</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>استيراد ملف TXT (اختياري)</label>
+        <input type="file" id="newFile" accept=".txt,.md" />
+      </div>
+      <div class="field">
+        <label>نص الرواية أو نبذتها</label>
+        <textarea id="newContent" rows="5" placeholder="الصق النص هنا أو اتركه فارغًا عند اختيار ملف..."></textarea>
+      </div>
+      <button class="btn btn-primary" id="saveBookBtn" style="width:100%;">حفظ في المكتبة</button>
+    </div>
+  </div>
+
+  <!-- Developer Modal -->
+  <div class="modal" id="devModal">
+    <div class="modal-card" style="text-align:center;">
+      <div class="modal-head">
+        <h3>عن المطور</h3>
+        <button class="icon-btn" data-close="devModal">×</button>
+      </div>
+      <div style="width:74px;height:74px;margin:6px auto 14px;border-radius:22px;background:linear-gradient(135deg,#d4a359,#9a6b2f);display:grid;place-items:center;color:#111;box-shadow:0 10px 24px rgba(212,163,89,0.28);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.8 5.5 21l2-7.5L2 9h7z"></path>
+        </svg>
+      </div>
+      <h2 style="font-size:1.12rem;margin-bottom:6px;">برمجة وتطوير محمد عبد الرحمن غياث</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-bottom:18px;">
+        تطبيق «رواية» صُمّم لتجربة قراءة عربية حديثة وسلسة تعمل دون اتصال بالإنترنت، مع أغلفة SVG مميزة وحفظ تلقائي لتقدم القراءة.
+      </p>
+      <a class="btn btn-wa" style="width:100%;margin-bottom:10px;" href="https://wa.me/967778480055?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.5 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.3-6.2-3.5-8.4zM12 21.8c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.8 9.8 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm5.4-7.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.2-.6-.3z"/></svg>
+        تواصل عبر واتساب (+967778480055)
+      </a>
+      <button class="btn" style="width:100%;" data-close="devModal">إغلاق</button>
+    </div>
+  </div>
+
+  <script>
+    const SAMPLE_BOOKS = [
+      {
+        id: "zikola-card",
+        title: "أرض زيكولا",
+        author: "عمرو عبد الحميد",
+        category: "خيال",
+        color1: "#2a1b3d",
+        color2: "#d4a359",
+        catalogOnly: true,
+        content: "بطاقة تعريفية (النسخة النصية الكاملة غير مضمنة احترامًا لحقوق النشر).\n\nيمكنك استيراد نسختك الخاصة بصيغة TXT من زر «إضافة رواية» لتقرأها كاملة داخل التطبيق دون إنترنت."
+      },
+      {
+        id: "mutamarrid-card",
+        title: "المتمرد",
+        author: "أحمد خالد مصطفى / فهرس",
+        category: "غموض",
+        color1: "#14213d",
+        color2: "#e07a5f",
+        catalogOnly: true,
+        content: "بطاقة تعريفية (النسخة النصية الكاملة غير مضمنة احترامًا لحقوق النشر).\n\nاستورد ملف TXT الخاص بك عبر زر «إضافة رواية» لإضافتها إلى مكتبتك المحلية."
+      },
+      {
+        id: "jamra-card",
+        title: "جمرة",
+        author: "فهرس المكتبة",
+        category: "دراما",
+        color1: "#3d1308",
+        color2: "#f4a261",
+        catalogOnly: true,
+        content: "بطاقة تعريفية (النسخة النصية الكاملة غير مضمنة احترامًا لحقوق النشر).\n\nيمكنك لصق النص أو استيراده محليًا من زر «إضافة رواية»."
+      },
+      {
+        id: "hayy-classic",
+        title: "حي بن يقظان (مقتطف)",
+        author: "ابن طفيل",
+        category: "كلاسيك",
+        color1: "#133c3b",
+        color2: "#c9a227",
+        catalogOnly: false,
+        content: "من روائع التراث العربي (ملك عام).\n\nيُروى أن جزيرةً من جزر الهند، تحت خط الاستواء، اعتدل هواؤها وحسن مناخها، فنشأ فيها حي بن يقظان متأملًا في الطبيعة، يراقب الكواكب والحيوانات والشجر، حتى أدرك بعقله وتدبره أسرار الكون وترابطه.\n\nبدأ حي رحلته المعرفية بالملاحظة الدقيقة؛ فسأل نفسه عن مصدر الحياة، وعن الفرق بين الجسد والروح، ثم انتقل من عالم الحس إلى عالم التأمل العقلي، ليبني واحدةً من أشهر الحكايات الفلسفية في الأدب العربي.\n\nملاحظة: يمكنك استبدال هذا المقتطف أو إضافة النص الكامل لأي عمل عبر زر «إضافة رواية»."
+      },
+      {
+        id: "kalila-classic",
+        title: "كليلة ودمنة (باب الأسد والثور)",
+        author: "عبد الله بن المقفع",
+        category: "كلاسيك",
+        color1: "#1f2937",
+        color2: "#38bdf8",
+        catalogOnly: false,
+        content: "حكاية من التراث العربي (ملك عام).\n\nزعموا أن تاجرًا كان له مال كثير، وكان له بنون قد بلغوا أشدهم، فأشفق عليهم من التبذير وجمعهم وقال لهم: يا بني، إن المال ظل زائل، فاجعلوا عقولكم رأس مالكم.\n\nوفي إحدى رحلاته تعثر ثور يُدعى شتربة في أرض موحلة، فتركه التاجر مع خادم له، حتى تعافى الثور وسار في مرج خصيب وأطلق خوارًا عظيمًا أثار دهشة الأسد ملك الغابة.\n\nوهكذا تبدأ واحدة من أمتع حكايات الحكمة والسياسة والأدب العربي."
+      },
+      {
+        id: "risalat-classic",
+        title: "رسالة الغفران (مقتطف)",
+        author: "أبو العلاء المعري",
+        category: "تاريخ",
+        color1: "#2d1e2f",
+        color2: "#a855f7",
+        catalogOnly: false,
+        content: "مقتطف أدبي من التراث العربي (ملك عام).\n\nتُعد رسالة الغفران رحلة أدبية وخيالية فريدة يطوف فيها القارئ بلقاءات شعرية ولغوية مع كبار شعراء العربية، وهي من أبرز الأعمال النثرية في الأدب العربي الكلاسيكي."
+      }
+    ];
+
+    const STORAGE_KEY = "riwaya_books_v1";
+    const FAV_KEY = "riwaya_favs_v1";
+    const PROG_KEY = "riwaya_progress_v1";
+    const THEME_KEY = "riwaya_theme_v1";
+
+    let userBooks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let favs = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+    let progressMap = JSON.parse(localStorage.getItem(PROG_KEY) || "{}");
+    let currentTab = "all";
+    let currentCat = "الكل";
+    let activeBookId = null;
+    let readerSize = 19;
+
+    const themes = ["dark", "light", "sepia"];
+    let themeIdx = Math.max(0, themes.indexOf(localStorage.getItem(THEME_KEY) || "dark"));
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", themes[themeIdx]);
+      localStorage.setItem(THEME_KEY, themes[themeIdx]);
+    }
+    applyTheme();
+
+    function allBooks() { return [...userBooks, ...SAMPLE_BOOKS]; }
+
+    function makeCoverSVG(b) {
+      const safeTitle = b.title.replace(/[<>&]/g, "");
+      const safeAuthor = b.author.replace(/[<>&]/g, "");
+      return `<svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g-${b.id}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${b.color1 || '#1e293b'}"/>
+            <stop offset="100%" stop-color="#0b0d12"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="320" fill="url(#g-${b.id})"/>
+        <circle cx="195" cy="60" r="78" fill="${b.color2 || '#d4a359'}" opacity="0.18"/>
+        <circle cx="45" cy="270" r="64" fill="${b.color2 || '#d4a359'}" opacity="0.12"/>
+        <rect x="18" y="18" width="204" height="284" rx="14" fill="none" stroke="${b.color2 || '#d4a359'}" stroke-opacity="0.45" stroke-width="1.5"/>
+        <path d="M90 88h60M105 98h30" stroke="${b.color2 || '#d4a359'}" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="120" y="165" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800" font-family="system-ui, Tahoma, Arial">${safeTitle.slice(0, 18)}</text>
+        <text x="120" y="218" text-anchor="middle" fill="${b.color2 || '#d4a359'}" font-size="13" font-weight="600" font-family="system-ui, Tahoma, Arial">${safeAuthor.slice(0, 22)}</text>
+        <text x="120" y="276" text-anchor="middle" fill="#cbd5e1" opacity="0.7" font-size="11" font-family="system-ui, Tahoma, Arial">${b.category}</text>
+      </svg>`;
+    }
+
+    function renderChips() {
+      const cats = ["الكل", ...new Set(allBooks().map(b => b.category))];
+      const row = document.getElementById("chipsRow");
+      row.innerHTML = cats.map(c => `<button class="chip ${c === currentCat ? "active" : ""}" data-cat="${c}">${c}</button>`).join("");
+      row.querySelectorAll(".chip").forEach(el => {
+        el.onclick = () => { currentCat = el.dataset.cat; renderChips(); renderBooks(); };
+      });
+    }
+
+    function renderBooks() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      let list = allBooks();
+      if (currentTab === "favs") list = list.filter(b => favs.has(b.id));
+      if (currentCat !== "الكل") list = list.filter(b => b.category === currentCat);
+      if (q) list = list.filter(b => (b.title + b.author + b.category).toLowerCase().includes(q));
+
+      document.getElementById("countPill").textContent = `${allBooks().length} رواية`;
+      document.getElementById("favPill").textContent = `${favs.size} مفضلة`;
+
+      const notice = document.getElementById("viewNotice");
+      if (currentTab === "favs") {
+        notice.style.display = "block";
+        notice.textContent = "الروايات التي أضفتها إلى المفضلة لسرعة الوصول إليها.";
+      } else {
+        notice.style.display = "none";
+      }
+
+      const grid = document.getElementById("booksGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">لا توجد روايات مطابقة حاليًا. جرّب البحث بكلمة أخرى أو أضف رواية جديدة.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(b => {
+        const prog = progressMap[b.id] || 0;
+        const isFav = favs.has(b.id);
+        return `<article class="card" data-id="${b.id}">
+          <div class="cover-wrap">
+            ${makeCoverSVG(b)}
+            <span class="badge">${b.catalogOnly ? "بطاقة" : "جاهزة"}</span>
+            <button class="fav-btn ${isFav ? "active" : ""}" data-fav="${b.id}" aria-label="تفضيل">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${b.title}</div>
+            <div class="card-author">${b.author}</div>
+            <div class="progress-bar"><span style="width:${prog}%"></span></div>
+          </div>
+        </article>`;
+      }).join("");
+
+      grid.querySelectorAll(".fav-btn").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.fav;
+          if (favs.has(id)) favs.delete(id); else favs.add(id);
+          localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+          renderBooks();
+        };
+      });
+      grid.querySelectorAll(".card").forEach(card => {
+        card.onclick = () => openReader(card.dataset.id);
+      });
+    }
+
+    function openReader(id) {
+      const b = allBooks().find(x => x.id === id);
+      if (!b) return;
+      activeBookId = id;
+      document.getElementById("readerTitle").textContent = b.title;
+      document.getElementById("readerAuthor").textContent = b.author;
+      const body = document.getElementById("readerBody");
+      body.textContent = b.content;
+      body.style.setProperty("--reader-size", readerSize + "px");
+      updateReaderFavIcon();
+      document.getElementById("readerModal").classList.add("open");
+      setTimeout(() => {
+        const saved = progressMap[id] || 0;
+        const max = body.scrollHeight - body.clientHeight;
+        body.scrollTop = max > 0 ? (saved / 100) * max : 0;
+        document.getElementById("readerProgress").textContent = saved + "%";
+      }, 30);
+    }
+
+    function updateReaderFavIcon() {
+      const btn = document.getElementById("readerFavBtn");
+      const isFav = favs.has(activeBookId);
+      btn.style.color = isFav ? "#f43f5e" : "";
+      btn.querySelector("svg").setAttribute("fill", isFav ? "currentColor" : "none");
+    }
+
+    document.getElementById("readerBody").addEventListener("scroll", (e) => {
+      if (!activeBookId) return;
+      const el = e.target;
+      const max = el.scrollHeight - el.clientHeight;
+      const pct = max > 0 ? Math.min(100, Math.round((el.scrollTop / max) * 100)) : 100;
+      progressMap[activeBookId] = pct;
+      localStorage.setItem(PROG_KEY, JSON.stringify(progressMap));
+      document.getElementById("readerProgress").textContent = pct + "%";
+    });
+
+    document.getElementById("closeReaderBtn").onclick = () => {
+      document.getElementById("readerModal").classList.remove("open");
+      renderBooks();
+    };
+    document.getElementById("readerFavBtn").onclick = () => {
+      if (!activeBookId) return;
+      if (favs.has(activeBookId)) favs.delete(activeBookId); else favs.add(activeBookId);
+      localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+      updateReaderFavIcon();
+      renderBooks();
+    };
+    document.getElementById("fontPlusBtn").onclick = () => {
+      readerSize = Math.min(30, readerSize + 2);
+      document.getElementById("readerBody").style.setProperty("--reader-size", readerSize + "px");
+    };
+    document.getElementById("fontMinusBtn").onclick = () => {
+      readerSize = Math.max(14, readerSize - 2);
+      document.getElementById("readerBody").style.setProperty("--reader-size", readerSize + "px");
+    };
+
+    const cycleTheme = () => { themeIdx = (themeIdx + 1) % themes.length; applyTheme(); };
+    document.getElementById("themeBtn").onclick = cycleTheme;
+    document.getElementById("readerThemeBtn").onclick = cycleTheme;
+
+    document.getElementById("devBtn").onclick = () => document.getElementById("devModal").classList.add("open");
+    document.getElementById("devNavBtn").onclick = () => document.getElementById("devModal").classList.add("open");
+    document.getElementById("addNavBtn").onclick = () => document.getElementById("addModal").classList.add("open");
+
+    document.querySelectorAll("[data-close]").forEach(el => {
+      el.onclick = () => document.getElementById(el.dataset.close).classList.remove("open");
+    });
+
+    document.querySelectorAll(".nav-item[data-tab]").forEach(btn => {
+      btn.onclick = () => {
+        currentTab = btn.dataset.tab;
+        document.querySelectorAll(".nav-item[data-tab]").forEach(x => x.classList.remove("active"));
+        btn.classList.add("active");
+        renderBooks();
+      };
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderBooks);
+
+    document.getElementById("saveBookBtn").onclick = async () => {
+      const title = document.getElementById("newTitle").value.trim();
+      const author = document.getElementById("newAuthor").value.trim() || "غير محدد";
+      const category = document.getElementById("newCat").value;
+      const file = document.getElementById("newFile").files[0];
+      let content = document.getElementById("newContent").value.trim();
+      if (file) content = await file.text();
+      if (!title || !content) {
+        alert("يرجى إدخال عنوان الرواية والنص أو اختيار ملف TXT.");
+        return;
+      }
+      const palette = [["#1e3a5f", "#d4a359"], ["#3b1d2a", "#f59e0b"], ["#163832", "#6ee7b7"], ["#27272a", "#38bdf8"]];
+      const [c1, c2] = palette[userBooks.length % palette.length];
+      userBooks.unshift({
+        id: "user-" + Date.now(),
+        title, author, category, color1: c1, color2: c2, catalogOnly: false, content
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(userBooks));
+      document.getElementById("addModal").classList.remove("open");
+      document.getElementById("newTitle").value = "";
+      document.getElementById("newAuthor").value = "";
+      document.getElementById("newContent").value = "";
+      document.getElementById("newFile").value = "";
+      renderChips();
+      renderBooks();
+    };
+
+    renderChips();
+    renderBooks();
+  </script>
+</body>
+</html>
