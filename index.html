@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تطبيق رواية — مكتبتك العربية دون إنترنت</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --surface: #151924;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #d4a359;
+      --wa: #16a34a;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(212, 163, 89, 0.14), transparent 40%), var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 60px; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 48px; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.3rem; }
+    .logo {
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(135deg, #d4a359, #9a6b2f);
+      display: grid; place-items: center; color: #111;
+    }
+    .hero {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px; align-items: center; margin-bottom: 52px;
+    }
+    .pill {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: rgba(212, 163, 89, 0.14); color: var(--accent);
+      font-size: 0.82rem; font-weight: 700; margin-bottom: 14px;
+      border: 1px solid rgba(212, 163, 89, 0.3);
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 2.8rem); line-height: 1.25; margin-bottom: 14px; }
+    p.lead { color: var(--muted); font-size: 1.04rem; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 14px; text-decoration: none;
+      font-weight: 800; font-size: 0.96rem; transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #141210; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .mockup {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 28px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .cover-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .mini-cover {
+      border-radius: 16px; padding: 22px 14px; text-align: center;
+      border: 1px solid rgba(212, 163, 89, 0.3);
+      background: linear-gradient(135deg, #1f2535, #0f1117);
+      font-weight: 800;
+    }
+    .mini-cover small { display: block; margin-top: 6px; color: var(--accent); font-weight: 600; }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin-bottom: 48px;
+    }
+    .feat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px;
+    }
+    .feat h3 { margin: 10px 0 6px; font-size: 1.05rem; }
+    .feat p { color: var(--muted); font-size: 0.9rem; }
+    footer {
+      border-top: 1px solid var(--border); padding-top: 24px;
+      text-align: center; color: var(--muted); font-size: 0.92rem;
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        </div>
+        <span>تطبيق رواية</span>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/967778480055" target="_blank" rel="noopener">واتساب المطور</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">يعمل دون إنترنت • واجهة عربية RTL</span>
+        <h1>مكتبتك العربية للروايات بتصميم فاخر وسهل القراءة</h1>
+        <p class="lead">
+          تطبيق «رواية» يجمع لك تجربة قراءة هادئة ومريحة بأغلفة SVG مميزة، أوضاع قراءة (ليلي / نهاري / سيبيا)، حفظ تلقائي للتقدم، بحث فوري، وميزة استيراد رواياتك بصيغة TXT أو إضافتها محليًا.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/GhayyathAI/riwaya-app/actions/runs/53162486207" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            التنزيل الآن
+          </a>
+          <a class="btn btn-wa" href="https://wa.me/967778480055?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D8%B1%D9%88%D8%A7%D9%8A%D8%A9" target="_blank" rel="noopener">
+            التواصل مع المطور عبر واتساب
+          </a>
+        </div>
+      </div>
+      <div class="mockup">
+        <div class="cover-grid">
+          <div class="mini-cover">أرض زيكولا<small>خيال</small></div>
+          <div class="mini-cover">المتمرد<small>غموض</small></div>
+          <div class="mini-cover">جمرة<small>دراما</small></div>
+          <div class="mini-cover">حي بن يقظان<small>كلاسيك</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d4a359" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <h3>قراءة مريحة</h3>
+        <p>تحكم بحجم الخط مع أوضاع ليلي ونهاري وسيبيا وحفظ موضع القراءة تلقائيًا.</p>
+      </div>
+      <div class="feat">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d4a359" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <h3>بحث وتصنيفات ذكية</h3>
+        <p>تصفية سريعة حسب التصنيف مع بحث فوري وقائمة مفضلة خاصة بك.</p>
+      </div>
+      <div class="feat">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d4a359" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+        <h3>استيراد محلي</h3>
+        <p>أضف رواياتك الخاصة أو استورد ملفات TXT مباشرة لتقرأها دون إنترنت.</p>
+      </div>
+    </section>
+
+    <section id="download" class="mockup" style="text-align:center;margin-bottom:36px;">
+      <h2 style="margin-bottom:8px;">جاهز للتنزيل</h2>
+      <p style="color:var(--muted);margin-bottom:18px;">سيتم تفعيل رابط تنزيل ملف APK المباشر من GitHub Releases فور ربط GitHub وإتمام البناء.</p>
+      <a class="btn btn-primary" href="app/index.html">فتح نسخة الويب للتجربة الآن</a>
+    </section>
+
+    <footer>
+      <p><strong>برمجة وتطوير محمد عبد الرحمن غياث</strong></p>
+      <p>للتواصل المباشر عبر واتساب: <a href="https://wa.me/967778480055" style="color:var(--accent);text-decoration:none;">+967778480055</a></p>
+    </footer>
+  </div>
+</body>
+</html>
