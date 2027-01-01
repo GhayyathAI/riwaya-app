@@ -5,6 +5,9 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,8 +38,19 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug
 
+      - name: Prepare APK file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk riwaya.apk
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: riwaya-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: riwaya.apk
+
+      - name: Publish Direct Download Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: "تطبيق رواية v1.0.0"
+          body: "ملف APK مباشر لتطبيق رواية - برمجة وتطوير محمد عبد الرحمن غياث"
+          files: riwaya.apk
